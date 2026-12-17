@@ -12,6 +12,9 @@ substitutions:
   ntp_server_3: "0.pool.ntp.org"
   api_reboot_timeout: 15min
 
+esphome:
+  min_version: 2026.12.1
+
 logger:
   id: id_logger
   level: ${max_log_level}
@@ -89,15 +92,10 @@ text_sensor:
       name: "MAC Address"
       id: id_text_mac_address
       entity_category: diagnostic
-  - platform: template
-    name: "Wifi Channel"
-    id: id_sensor_wifi_channel
-    entity_category: diagnostic
-    icon: mdi:wifi-arrow-left-right
-    lambda: |-
-      #include "esphome/components/wifi/wifi_component.h"
-      uint16_t channel = esphome::wifi::global_wifi_component->get_wifi_channel();
-      return std::to_string(channel);
+    channel:
+      name: "Wifi Channel"
+      id: id_sensor_wifi_channel
+      entity_category: diagnostic
 
 switch:
   - platform: template
